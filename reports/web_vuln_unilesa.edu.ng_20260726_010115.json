@@ -1,0 +1,35 @@
+{
+    "target": "https://unilesa.edu.ng",
+    "findings": [
+        {
+            "vulnerability": "Missing Security Header",
+            "severity": "Medium",
+            "header": "Content-Security-Policy",
+            "description": "The 'Content-Security-Policy' header is missing. Protects against XSS and injection attacks."
+        },
+        {
+            "vulnerability": "Missing Security Header",
+            "severity": "Medium",
+            "header": "Strict-Transport-Security",
+            "description": "The 'Strict-Transport-Security' header is missing. Enforces secure (HTTP over SSL/TLS) connections."
+        },
+        {
+            "vulnerability": "Missing Security Header",
+            "severity": "Medium",
+            "header": "X-Frame-Options",
+            "description": "The 'X-Frame-Options' header is missing. Protects against Clickjacking attacks."
+        },
+        {
+            "vulnerability": "Missing Security Header",
+            "severity": "Medium",
+            "header": "X-Content-Type-Options",
+            "description": "The 'X-Content-Type-Options' header is missing. Prevents MIME-type sniffing."
+        },
+        {
+            "vulnerability": "Missing Security Header",
+            "severity": "Medium",
+            "header": "Referrer-Policy",
+            "description": "The 'Referrer-Policy' header is missing. Controls how referrer information is shared."
+        }
+    ]
+}
