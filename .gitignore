@@ -6,5 +6,7 @@ reports/*.json
 reports/*.csv
 .DS_Store
 wordlist.txt
-reports/*.json
-reports/*.csv
+
+*.json
+*.csv
+reports/
