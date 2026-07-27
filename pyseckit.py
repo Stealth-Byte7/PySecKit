@@ -67,6 +67,7 @@ def main():
     parser_fuzz.add_argument("-u", "--url", required=True, help="Target URL (use FUZZ as placeholder).")
     parser_fuzz.add_argument("-w", "--wordlist", required=True, help="Path to wordlist file.")
     parser_fuzz.add_argument("-m", "--method", default="GET", choices=["GET", "POST"], help="HTTP method.")
+    parser_fuzz.add_argument("-H", "--header", help="Custom HTTP header (e.g. 'Cookie: name=value')", type=str)
     parser_fuzz.add_argument("--delay", type=float, default=0.0, help="Delay between requests in seconds.")
     parser_fuzz.add_argument("-o", "--output", choices=["json", "csv"], help="Export format.")
 
@@ -102,7 +103,12 @@ def main():
                 print(f"{Fore.CYAN}[*] Report saved to: {path}")
 
         elif args.command == "fuzz":
-            results = run_fuzzer(args.url, args.wordlist, args.method, delay=args.delay)
+            custom_headers = {}
+            if args.header and ":" in args.header:
+                k, v = args.header.split(":", 1)
+                custom_headers[k.strip()] = v.strip()
+
+            results = run_fuzzer(args.url, args.wordlist, args.method, headers=custom_headers, delay=args.delay)
             if args.output:
                 path = export_fuzz_report(results, args.url, args.output)
                 print(f"{Fore.CYAN}[*] Report saved to: {path}")

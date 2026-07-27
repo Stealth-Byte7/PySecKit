@@ -7,8 +7,9 @@ from typing import List, Dict, Any
 
 def run_fuzzer(target_url: str, wordlist_path: str, method: str = "GET", headers: Dict[str, str] = None, delay: float = 0.0) -> List[Dict[str, Any]]:
     """Performs wordlist-based endpoint/parameter fuzzing on a target HTTP service."""
-    if headers is None:
-        headers = {"User-Agent": "PySecKit-Fuzzer/1.0.0"}
+    default_headers = {"User-Agent": "PySecKit-Fuzzer/1.0.0"}
+    if headers:
+        default_headers.update(headers)
 
     results = []
     if not os.path.exists(wordlist_path):
@@ -30,9 +31,9 @@ def run_fuzzer(target_url: str, wordlist_path: str, method: str = "GET", headers
         start_time = time.time()
         try:
             if method.upper() == "POST":
-                response = requests.post(url, headers=headers, data=data, timeout=5, allow_redirects=False)
+                response = requests.post(url, headers=default_headers, data=data, timeout=5, allow_redirects=False)
             else:
-                response = requests.get(url, headers=headers, timeout=5, allow_redirects=False)
+                response = requests.get(url, headers=default_headers, timeout=5, allow_redirects=False)
             
             elapsed = round((time.time() - start_time) * 1000, 2)
             
