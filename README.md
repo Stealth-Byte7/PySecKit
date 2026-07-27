@@ -1,3 +1,36 @@
+# Quick start GUide 
+
+# 1. Clone Repository & Navigate to Directory
+git clone https://github.com/Stealth-Byte7/PySecKit.git
+cd PySecKit
+
+# 2. Create & Activate Virtual Environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 3. Install Dependencies
+pip install -r requirements.txt
+
+# 4. Set Authorization Environment Variable (Required)
+export PYSECKIT_AUTH_KEY="PySecKitSecure2026"
+
+# 5. Usage Examples
+
+#  Reconnaissance
+python pyseckit.py recon -u "https://example.com" -o json
+
+#  Vulnerability Audit
+python pyseckit.py vuln -u "https://example.com" -o json
+
+# Authenticated Endpoint Fuzzer
+python pyseckit.py fuzz -u "https://example.com/FUZZ" -w wordlist.txt -H "Cookie: session_token_here" -o csv
+
+#  Port Scanner
+python pyseckit.py scan -t 127.0.0.1 -p 22,80,443,8080
+
+
+
+
 # PySecKit 
 
 PySecKit is a modular, multi-threaded CLI security and reconnaissance toolkit written in Python. Built for security engineers and developers, it packs essential auditing capabilities into a clean, unified terminal interface from multi-threaded port scanning to web vulnerability checks and endpoint fuzzing.
